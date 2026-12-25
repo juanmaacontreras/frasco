@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Control del frasco</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#ECEFF4" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#2E3440" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="lib/look.css"></head>
+<body class="control">
+<svg hidden><!-- estilo:icons -->
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M 15 18 l -6 -6 l 6 -6"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M 5 12 h 14"/><path d="M 12 5 v 14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M 18 6 L 6 18"/><path d="M 6 6 l 12 12"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M 9 14 L 4 9 l 5 -5"/><path d="M 4 9 h 10.5 a 5.5 5.5 0 0 1 5.5 5.5 a 5.5 5.5 0 0 1 -5.5 5.5 H 11"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M 15 5 a 3 3 0 1 0 6 0 a 3 3 0 1 0 -6 0 Z"/><path d="M 3 12 a 3 3 0 1 0 6 0 a 3 3 0 1 0 -6 0 Z"/><path d="M 15 19 a 3 3 0 1 0 6 0 a 3 3 0 1 0 -6 0 Z"/><path d="M 8.59 13.51 L 15.42 17.49"/><path d="M 15.41 6.51 L 8.59 10.49"/></symbol>
+  <symbol id="i-screen" viewBox="0 0 24 24"><path d="M 4 3 h 16 a 2 2 0 0 1 2 2 v 10 a 2 2 0 0 1 -2 2 h -16 a 2 2 0 0 1 -2 -2 v -10 a 2 2 0 0 1 2 -2 Z"/><path d="M 8 21 L 16 21"/><path d="M 12 17 L 12 21"/></symbol>
+  <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M 10.94 5.274 A 7 7 0 0 1 15.71 10 h 1.79 a 4.5 4.5 0 0 1 4.222 6.057"/><path d="M 18.796 18.81 A 4.5 4.5 0 0 1 17.5 19 H 9 A 7 7 0 0 1 5.79 5.78"/><path d="M 2 2 l 20 20"/></symbol>
+<!-- estilo:end --></svg>
+<main id="app"><header><h1 id="name"></h1><span id="count"></span><svg id="off" class="ic" hidden role="img" aria-label="Sin conexión"><use href="#i-cloud-off"/></svg></header>
+<section class="card" id="say"></section>
+<section class="card" id="realbox"><label>Cuántos hay de verdad<input id="real" inputmode="numeric" autocomplete="off" maxlength="9"></label></section>
+<section class="card" id="answers"><h2></h2><ul></ul><form id="add"><input name="name" placeholder="Nombre" aria-label="Nombre" maxlength="24" autocomplete="off" required><input name="guess" placeholder="Número" aria-label="Número" inputmode="numeric" autocomplete="off" maxlength="9" required><button class="round" aria-label="Agregar"><svg class="ic"><use href="#i-add"/></svg></button></form></section>
+<section class="card" id="more"><button id="link"><svg class="ic"><use href="#i-share"/></svg>Link para el grupo</button><button id="screen"><svg class="ic"><use href="#i-screen"/></svg>Link de la pantalla</button><button id="reset"><svg class="ic"><use href="#i-undo"/></svg><span>Empezar de cero</span></button></section>
+</main>
+<nav><button id="prev" class="quiet" aria-label="Atrás"><svg class="ic"><use href="#i-back"/></svg></button><button id="next">Siguiente</button></nav>
+<script type="module" src="lib/control.js"></script></body></html>

@@ -1,21 +1,49 @@
 # Frasco
 
-Group game: everyone guesses how many candies are in a jar, then the talk shows that the group's middle
-number beats most people (Galton 1907, Bernoulli 1713) and moves on to how a scout group plans together.
+Group game for 20 to 30 people: everyone guesses how many candies are in a jar, the talk shows that the group's
+middle number beats most of them (Galton 1907, Bernoulli 1713) and moves on to how a scout group plans together.
 
-Today: `index.html`, a prototype of the presentation with sample data (open it in a browser; arrows move it).
-Not built yet: real answers from the phones, the presenter's phone, PDF copy. Plan: reuse the voting backend of `sanjos`.
+| Page | For | What |
+|---|---|---|
+| `index.html` | everybody's phone (the link goes by WhatsApp) | asks what the game is asking, else "Mirá la pantalla" |
+| `pantalla.html` | projector or TV | the talk, 13 slides made from the real answers. Without a key: rehearsal with made-up ones |
+| `control.html` | the presenter's phone | what to say, next and back, the real number, paper answers, hide an answer, start over |
+
+Screen and control open with `#k=KEY` once; the browser keeps it. On the screen: arrows move, `F` full screen,
+`C` loads answers by hand.
+
+## How it works
+
+- Plain HTML and JavaScript, no build. `lib/slides.js` is the talk (drawings in `dibujos.js`), `lib/juego.js` the
+  numbers, `lib/vivo.js` keeps screen and control together, `lib/celu.js` is the phone.
+- `db/frasco.sql`: two tables nobody can touch and the functions that are allowed. Phones only learn which question
+  is open, never the real number nor other people's answers. Meant for the Supabase project of `sanjos`, with names of
+  its own: it reads nothing from it.
+- Without internet the screen still opens (after one visit), moves with the arrows and takes answers with `C`.
+- Colours and icons of the phones come from `~/projects/estilo` (`estilo sync frasco`).
+
+```bash
+npm run dev     # the three pages with a database on this computer; prints the links
+npm test        # numbers, database, and a whole game in real browsers (SHOTS=dir keeps pictures)
+```
+
+## Decisions
 
 - The group's number is the **median**, never the mean: one joke or typo ruins a mean, while the median always
   beats or ties at least half of the room. Ties are not counted as wins on screen.
+- **Nothing hints at a number while people answer**: no drawn candies, no example number in the field, no picture in
+  the WhatsApp preview. The full jar appears when the answers close.
+- "¿Qué necesitan hoy los chicos?": answers appear live, one by one, without a counter (his call). Since they can sway
+  the ones still writing, the presenter asks them to write first and look later.
+- The real number is asked before leaving the first slide; without it the talk does not move on.
 - Labels carry no gender ("Más cerca: Sofi"): names come from the form.
 - Aim for about 300 candies: people underestimate more as the number grows (Kao et al. 2018).
-- Tone: warm, few words, no lecturing. Audience from about 20 to 50+, mostly without maths.
-- No QR anywhere: he sends the link by WhatsApp. The second question appears by itself on the phones.
-- Light theme only: it is the one he will project.
+- Tone: warm, few words, no lecturing. Audience from about 20 to 50+, mostly without maths. Say "chicos", never
+  "pibes". The closing line must not sound like an advert.
+- No QR: he sends the link by WhatsApp. The screen is light only: it is the one he projects.
 - People are plain one-colour figures with no face (he likes them so). What stands out is the San Jorge scarf: a yellow
   roll round the neck, wide-set black stripes that point down like arrows, a slide, two long tails cut on the slant.
-  Say "chicos", never "pibes". The closing line must not sound like an advert.
 - Jar: about 1 candy per ml (measured size of an M&M, 68 % random packing; Rocklets assumed the same, not checked).
   A 360 ml jam jar holds about 375, some 340 g.
-- Portraits: public domain, from Wikimedia Commons (Galton by Eveleen Myers, 1890s; Bernoulli by Niklaus Bernoulli, 1687).
+- Portraits: public domain, from Wikimedia Commons (Galton by Eveleen Myers, 1890s; Bernoulli, engraving from the Great
+  Soviet Encyclopedia, 1st ed.).

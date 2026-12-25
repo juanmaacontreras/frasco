@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>El frasco</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="lib/pantalla.css"></head><body>
+<svg hidden><!-- estilo:icons -->
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M 15 18 l -6 -6 l 6 -6"/></symbol>
+  <symbol id="i-forward" viewBox="0 0 24 24"><path d="M 9 18 l 6 -6 l -6 -6"/></symbol>
+  <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M 10.94 5.274 A 7 7 0 0 1 15.71 10 h 1.79 a 4.5 4.5 0 0 1 4.222 6.057"/><path d="M 18.796 18.81 A 4.5 4.5 0 0 1 17.5 19 H 9 A 7 7 0 0 1 5.79 5.78"/><path d="M 2 2 l 20 20"/></symbol>
+<!-- estilo:end --></svg>
+<div id="fit"><div id="stage"></div></div>
+<div id="bar"><button class="rb" id="prev" aria-label="Anterior"><svg class="ic"><use href="#i-back"/></svg></button><div id="say"></div><button class="rb" id="next" aria-label="Siguiente"><svg class="ic"><use href="#i-forward"/></svg></button></div>
+<svg id="off" class="ic" hidden aria-label="Sin conexión"><use href="#i-cloud-off"/></svg><div id="msg" hidden>Este link no es el de hoy.</div>
+<dialog id="mano"><form method="dialog"><label>Cuántos hay de verdad<input id="mreal" inputmode="numeric" autocomplete="off"></label>
+<label>Una respuesta por renglón<textarea id="mlist" placeholder="Nombre y número" spellcheck="false"></textarea></label><button>Listo</button></form></dialog>
+<script type="module" src="lib/pantalla.js"></script></body></html>

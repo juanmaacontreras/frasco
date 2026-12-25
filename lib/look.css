@@ -1,0 +1,68 @@
+/* The phones: everybody's and the presenter's. Nord, light and dark with the system: the block below is written by
+   `estilo sync` (~/projects/estilo), never edited here.
+   estilo:tokens */
+:root {
+  --paper:#ECEFF4; --card:#FAFBFC; --surface2:#E5E9F0; --raised:#FAFBFC; --ink:#2E3440;
+  --inkSoft:#4C566A; --muted:#7A869B; --line:#D8DEE9; --indigo:#5E81AC; --live:#3F86B0;
+  --paused:#C2784F; --danger:#BF616A; --up:#5F8A4E; --orange:#B4694F; --purple:#8A6585;
+  --onAccent:#FFFFFF; --shadow:0 1px 2px rgba(46,52,64,.05), 0 2px 8px rgba(46,52,64,.06);
+  --shadowUp:0 8px 30px rgba(46,52,64,.2); --scrim:rgba(46,52,64,.4);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#2E3440; --card:#3B4252; --surface2:#434C5E; --raised:#4C566A; --ink:#ECEFF4;
+    --inkSoft:#D8DEE9; --muted:#9AA4B6; --line:#434C5E; --indigo:#81A1C1; --live:#88C0D0;
+    --paused:#EBCB8B; --danger:#BF616A; --up:#A3BE8C; --orange:#D08770; --purple:#B48EAD;
+    --onAccent:#2E3440; --shadow:none; --shadowUp:0 8px 30px rgba(0,0,0,.35); --scrim:rgba(20,24,31,.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#2E3440; --card:#3B4252; --surface2:#434C5E; --raised:#4C566A; --ink:#ECEFF4;
+  --inkSoft:#D8DEE9; --muted:#9AA4B6; --line:#434C5E; --indigo:#81A1C1; --live:#88C0D0;
+  --paused:#EBCB8B; --danger:#BF616A; --up:#A3BE8C; --orange:#D08770; --purple:#B48EAD;
+  --onAccent:#2E3440; --shadow:none; --shadowUp:0 8px 30px rgba(0,0,0,.35); --scrim:rgba(20,24,31,.6);
+  color-scheme:dark;
+}
+:root {
+  --accentSoft:color-mix(in srgb, var(--indigo) 13%, var(--card));
+  --liveSoft:color-mix(in srgb, var(--live) 12%, var(--card));
+  --pausedSoft:color-mix(in srgb, var(--paused) 13%, var(--card));
+  --dangerSoft:color-mix(in srgb, var(--danger) 12%, var(--card));
+  --upSoft:color-mix(in srgb, var(--up) 13%, var(--card)); --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --r-dialog:28px; --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+/* estilo:end */
+:root{--one:#6B7A94;--glass:none}
+@media (prefers-color-scheme:dark){:root{--one:#C9D2E0}}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:17px/1.35 var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit;border:0;border-radius:0}
+button{cursor:pointer;background:var(--indigo);color:var(--onAccent);font-weight:700;height:56px;border-radius:28px;padding:0 24px;width:100%}
+button:disabled{opacity:.45}button.quiet{background:var(--surface2);color:var(--ink)}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+label{display:block;font-weight:700;font-size:15px;color:var(--inkSoft)}
+input,textarea{display:block;width:100%;background:var(--surface2);border-radius:14px;padding:14px 16px;font-size:20px;color:var(--ink);font-weight:400;-webkit-appearance:none;appearance:none}
+label input,label textarea{margin-top:6px}input:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:0}textarea{resize:none}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px;flex:none}
+.card{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:16px 18px}
+main{max-width:460px;margin:0 auto}
+
+.celu main{min-height:100vh;min-height:100dvh;padding:32px 18px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.celu h1{font-size:34px;line-height:1.12;letter-spacing:-.8px;font-weight:800}.celu form{margin-top:28px;text-align:left;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px 18px}.celu label{margin-bottom:18px}
+.celu .num{font-size:52px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;padding:12px}
+.celu p{color:var(--inkSoft);margin-top:10px}.celu .said{font-size:72px;line-height:1.1;font-weight:800;color:var(--indigo);font-variant-numeric:tabular-nums}.celu .said.small{font-size:28px;overflow-wrap:anywhere}
+.celu .err{color:var(--danger);font-weight:700;margin:0 0 12px}.celu .err:empty{display:none}.celu .who{height:170px;margin:0 auto 24px;display:block}.celu .quiet{margin-top:32px}
+
+.control main{padding:20px 16px 120px;display:grid;gap:14px}.control header{display:flex;align-items:baseline;gap:10px;padding:0 4px}
+.control h1{font-size:26px;font-weight:800;letter-spacing:-.6px;flex:1}.control h2{font-size:13px;font-weight:700;color:var(--inkSoft)}#count{color:var(--muted);font-variant-numeric:tabular-nums}
+#off{color:var(--paused);align-self:center}#say{font-size:22px;line-height:1.4;min-height:190px}
+#realbox.need{background:var(--pausedSoft)}#real{font-size:28px;font-weight:800}
+#answers ul{list-style:none;padding:0;margin:6px 0}#answers li{display:flex;align-items:center;gap:12px;padding:4px 0}#answers li span{flex:1;overflow-wrap:anywhere}#answers li b{font-variant-numeric:tabular-nums}
+#answers .gone span,#answers .gone b{opacity:.4;text-decoration:line-through}
+.round{width:44px;height:44px;padding:0;border-radius:22px;background:none;color:var(--muted);display:grid;place-items:center;flex:none}
+#add{display:grid;grid-template-columns:1fr 110px 44px;gap:8px;align-items:center;margin-top:8px}#add input{font-size:17px;padding:11px 14px}#add .round{background:var(--indigo);color:var(--onAccent)}
+#more button{background:none;color:var(--ink);display:flex;align-items:center;gap:14px;padding:0;font-weight:400;height:48px}#more .ic{color:var(--muted)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
+nav button{height:64px;border-radius:32px;font-size:19px;max-width:360px}nav .quiet{width:72px;padding:0;flex:none;display:grid;place-items:center}
