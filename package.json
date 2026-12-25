@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "node tests/server.mjs",
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "online": "SITE=https://juanmaacontreras.github.io/frasco/ node --env-file=.env.local --test tests/flow.test.mjs"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.4",

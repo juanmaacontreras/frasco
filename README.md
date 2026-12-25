@@ -17,7 +17,7 @@ Screen and control open with `#k=KEY` once; the browser keeps it. On the screen:
 - Plain HTML and JavaScript, no build. `lib/slides.js` is the talk (drawings in `dibujos.js`), `lib/juego.js` the
   numbers, `lib/vivo.js` keeps screen and control together, `lib/celu.js` is the phone.
 - `db/frasco.sql`: two tables nobody can touch and the functions that are allowed. Phones only learn which question
-  is open, never the real number nor other people's answers. Meant for the Supabase project of `sanjos`, with names of
+  is open, never the real number nor other people's answers. It lives in the Supabase project of `sanjos`, with names of
   its own: it reads nothing from it.
 - Without internet the screen still opens (after one visit), moves with the arrows and takes answers with `C`.
 - Colours and icons of the phones come from `~/projects/estilo` (`estilo sync frasco`).
@@ -25,7 +25,17 @@ Screen and control open with `#k=KEY` once; the browser keeps it. On the screen:
 ```bash
 npm run dev     # the three pages with a database on this computer; prints the links
 npm test        # numbers, database, and a whole game in real browsers (SHOTS=dir keeps pictures)
+npm run online  # the same whole game on the published site; refuses to run on top of real answers
 ```
+
+## Online
+
+- https://juanmaacontreras.github.io/frasco/ (GitHub Pages; every push to `main` publishes it).
+- The presenter's key is `FRASCO_KEY` in `.env.local` (gitignored); the database only has its sha256, in
+  `frasco_game.key_hash`. Lost or leaked: make another one and update that row.
+- Database changes: edit `db/frasco.sql` and run it whole in the project, it keeps the answers. `supabase db query` takes
+  a single statement, so wrap it: `do $install$ begin execute $script$ ... $script$; end $install$`.
+- The free plan pauses a project after about a week without use: open the game the day before and run `npm run online`.
 
 ## Decisions
 
