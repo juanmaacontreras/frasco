@@ -35,7 +35,8 @@ npm run online  # the same whole game on the published site; refuses to run on t
   `frasco_game.key_hash`. Lost or leaked: make another one and update that row.
 - Database changes: edit `db/frasco.sql` and run it whole in the project, it keeps the answers. `supabase db query` takes
   a single statement, so wrap it: `do $install$ begin execute $script$ ... $script$; end $install$`.
-- The free plan pauses a project after about a week without use: open the game the day before and run `npm run online`.
+- The free plan pauses a project after about a week without use: `awake.yml` asks it something every three days. Still,
+  run `npm run online` the day before.
 
 ## Decisions
 

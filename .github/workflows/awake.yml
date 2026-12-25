@@ -1,0 +1,32 @@
+# The free Supabase plan pauses a project after about a week without use. A failed run means the game would not
+# work: GitHub emails the owner. Delete this file once the game has been played.
+name: Keep the database awake
+
+on:
+  schedule:
+    - cron: '17 12 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the game which question is open
+        run: |
+          node --input-type=module -e "
+          const { URL_BASE, ANON } = await import(process.cwd() + '/lib/config.js')
+          const r = await fetch(URL_BASE + '/rest/v1/rpc/frasco_state', { method: 'POST', body: '{}', headers: { 'content-type': 'application/json', apikey: ANON, authorization: 'Bearer ' + ANON } })
+          const t = await r.text(); console.log(r.status, t)
+          if (!r.ok || !JSON.parse(t).phase) process.exit(1)"
+      # GitHub turns schedules off after 60 days without commits in a public repo; enabling it again restarts the count
+      - name: Keep this schedule on
+        if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/awake.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
