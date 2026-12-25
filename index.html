@@ -17,7 +17,6 @@ p{font-size:42px;color:var(--soft);line-height:1.25}.big{font-size:260px;font-we
 [data-s]{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}[data-s].on{opacity:1;transform:none}
 [data-u]{transition:opacity .4s}[data-u].off{opacity:0}
 .ph{border-radius:28px;object-fit:cover;display:block}
-.qr{width:250px;height:250px;border-radius:28px;background:#fff;color:#2E3440;display:grid;place-items:center}
 #bar{max-width:1100px;width:100%;margin:0 auto;padding:16px 20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
 .rb{width:52px;height:52px;border-radius:26px;background:var(--card);display:grid;place-items:center}.rb svg{width:24px}
 #say{font-size:18px;color:var(--soft);min-height:76px;display:flex;flex-direction:column;justify-content:center}#say b{font-size:13px;color:var(--muted)}
@@ -75,14 +74,13 @@ const ox=`<path d="M62 120 C34 130 30 180 34 226" fill="none" stroke="var(--ox)"
 const crowd=()=>{let o='';for(let i=0;i<787;i++){const r=Math.floor(i/72),q=i%72;o+=`<circle cx="${10+q*19.4+(r%2)*9}" cy="${12+r*19}" r="7" fill="${C[Math.floor(rnd()*7)]}"/>`}return o};
 const bubble=(x,y,t,f,c,cls)=>`<g class="${cls}"><rect x="${x-62}" y="${y-44}" width="124" height="66" rx="26" fill="${f}"/><path d="M${x-10} ${y+20} L${x} ${y+38} L${x+12} ${y+20} Z" fill="${f}"/><text x="${x}" y="${y+5}" font-size="38" text-anchor="middle" fill="${c}">${t}</text></g>`;
 const own=[180,420,250,700,310,360,520],same=[200,200,210,200,190,205,200];
-const qr=`<div class="qr"><svg width="170" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg></div>`;
 // each jar needs its own clip id: one inside a hidden slide clips everything away
 const kids=id=>{let o=`<clipPath id="${id}"><rect x="29" y="69" width="302" height="378" rx="55"/></clipPath><g clip-path="url(#${id})">`;
  [[[92,196],[154,184],[214,198],[272,188]],[[66,268],[128,282],[190,266],[248,280],[302,268]],[[92,364],[152,352],[212,366],[272,354]]].flat().forEach(([x,y])=>o+=who(x,y,.66));return o+'</g>'};
 const ans=[['Que los escuchen',640,110],['Jugar más',1180,150],['Un campamento largo',560,270],['Sentirse parte',1130,310],['Amigos de verdad',660,430],['Confianza',1210,470],['Un lugar tranquilo',560,590],['Probar cosas nuevas',1030,690]];
 const S=[
-[0,`<h2 class="abs" style="left:96px;top:120px">¿Cuántos<br>hay?</h2><div class="abs" style="left:96px;bottom:90px;display:flex;gap:44px;align-items:center">${qr}<div><div style="font-size:130px;font-weight:800;line-height:1" data-count="25">25</div><p>ya respondieron</p></div></div>${jar(600,full(1),900,68)}`,
- ['Vamos a ver quién tiene el mejor instinto. Agarren el frasco, mírenlo y pónganlo en el celu. ¡Sin decirlo!']],
+[0,`<h2 class="abs" style="left:96px;top:120px">¿Cuántos<br>hay?</h2><div class="abs" style="left:96px;bottom:90px"><div style="font-size:130px;font-weight:800;line-height:1" data-count="25">25</div><p>ya respondieron</p></div>${jar(600,full(1),900,68)}`,
+ ['Vamos a ver quién tiene el mejor instinto. Agarren el frasco, mírenlo y pongan su número en el link que les mandé por WhatsApp. ¡Sin decirlo!']],
 [0,`<div class="abs" style="left:96px;top:250px"><p>Había</p><div class="big" data-count="${REAL}">${REAL}</div><p>rocklets</p></div>${jar(600,full(),900,68)}`,['¿Listos? Había… 312.']],
 [3,`<h3>Cada rocklet es uno de ustedes</h3>${strip(mark(REAL,REAL)+tag(11,'Más cerca: Sofi, 315',540,96,1)+tag(24,'Más optimista: Tomi, 916',1398,300,2,'end')+tag(16,'Iguales: Nico y Caro, 423',720,190,3))}`,
  ['Miren qué distintos. Cada uno vio otra cosa.','La que más cerca estuvo: Sofi. ¡Un aplauso!','Y el más optimista de la noche: Tomi.','Y estos dos pensaron exactamente lo mismo.']],
