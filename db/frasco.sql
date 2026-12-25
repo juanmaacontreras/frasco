@@ -70,7 +70,7 @@ create or replace function public.frasco_host(p_key text) returns json
 language plpgsql stable security definer set search_path = public as $$
 begin
   perform frasco_key(p_key);
-  return (select json_build_object('slide', slide, 'step', step, 'rev', rev, 'real', real_count, 'answers',
+  return (select json_build_object('slide', slide, 'step', step, 'rev', rev, 'game', game, 'real', real_count, 'answers',
     (select coalesce(json_agg(json_build_object('id', device, 'name', name, 'guess', guess, 'word', word,
       'noGuess', no_guess, 'noWord', no_word) order by created_at, device), '[]') from frasco_answers)) from frasco_game);
 end $$;
@@ -107,7 +107,7 @@ language plpgsql security definer set search_path = public as $$
 begin
   perform frasco_key(p_key);
   delete from frasco_answers where true;
-  update frasco_game set slide = 0, step = 0, phase = 'number', rev = rev + 1, game = game + 1 where id = 1;
+  update frasco_game set slide = 0, step = 0, phase = 'number', real_count = null, rev = rev + 1, game = game + 1 where id = 1;
 end $$;
 
 do $$

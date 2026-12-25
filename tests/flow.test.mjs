@@ -76,9 +76,12 @@ test('a whole game', { timeout: 110000 }, async t => {
   await control.click('#answers li:last-child button'); await screen.waitForFunction(() => !/^Que los escuchen$/.test(document.querySelector('.words').firstChild.textContent)); await shot(control, 'control-3')
   await to('pantalla-17', /Nadie lo ve todo/); await text(sofi, 'h1', 'Mirá la pantalla')
 
-  // rehearsals leave nothing behind
+  // rehearsals leave nothing behind: neither paper answers nor the real number
+  await screen.keyboard.press('c'); await screen.fill('#mreal', '999'); await screen.fill('#mlist', 'Papel 500'); await screen.click('#mano button')
+  assert.equal(await screen.evaluate(() => JSON.parse(localStorage.getItem('frasco-mano')).text), 'Papel 500')
   await control.click('#reset'); await text(control, '#reset', 'Borrar'); await control.click('#reset')
-  await sofi.waitForSelector('[name=guess]'); assert.equal(await sofi.inputValue('[name=name]'), 'Sofi'); await text(screen, 'section.now', '^¿Cuántos[\\s\\S]*0')
+  await sofi.waitForSelector('[name=guess]'); assert.equal(await sofi.inputValue('[name=name]'), 'Sofi'); await text(screen, 'section.now', '^¿Cuántos[\\s\\S]*\\s0\\s')
+  assert.equal(await control.inputValue('#real'), ''); assert.deepEqual(await screen.evaluate(() => JSON.parse(localStorage.getItem('frasco-mano'))), { text: '', real: '' })
   assert.equal(await sofi.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
   assert.equal(await control.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
   assert.deepEqual(errors, [])

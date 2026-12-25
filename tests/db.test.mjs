@@ -35,5 +35,5 @@ test('the presenter runs a whole game', async t => {
   assert.ok(h.answers.find(a => a.id === 'device-aaa').noGuess)
   await s.call('frasco_reset', { p_key })
   assert.deepEqual(await s.call('frasco_state'), { phase: 'number', game: 2 })
-  const r = await s.call('frasco_host', { p_key }); assert.deepEqual([r.answers.length, r.real, r.slide], [0, 312, 0])
+  const r = await s.call('frasco_host', { p_key }); assert.deepEqual([r.answers.length, r.real, r.slide, r.game], [0, null, 0, 2])
 })

@@ -45,7 +45,8 @@ npm run online  # the same whole game on the published site; refuses to run on t
   the WhatsApp preview. The full jar appears when the answers close.
 - "¿Qué necesitan hoy los chicos?": answers appear live, one by one, without a counter (his call). Since they can sway
   the ones still writing, the presenter asks them to write first and look later.
-- The real number is asked before leaving the first slide; without it the talk does not move on.
+- The real number is asked before leaving the first slide; without it the talk does not move on. Starting over clears it,
+  and the paper answers too: an old rehearsal must never show up on the day.
 - Labels carry no gender ("Más cerca: Sofi", "Más optimista", "Más prudente"): names come from the form.
 - Everybody who coincided is shown, by groups; when nobody did, the two closest to each other ("Casi iguales").
 - Aim for about 300 candies: people underestimate more as the number grows (Kao et al. 2018).
