@@ -11,6 +11,7 @@ Not built yet: real answers by QR, the presenter's phone, PDF copy. Plan: reuse 
 - Labels carry no gender ("Más cerca: Sofi"): names come from the form.
 - Aim for about 300 candies: people underestimate more as the number grows (Kao et al. 2018).
 - Tone: warm, few words, no lecturing. Audience from about 20 to 50+, mostly without maths.
+- The code to join is shown once, at the start; the second question appears by itself on the phones.
 - Light theme only: it is the one he will project.
 - People are plain one-colour figures with no face (he likes them so). What stands out is the San Jorge scarf: a yellow
   roll round the neck, wide-set black stripes that point down like arrows, a slide, two long tails cut on the slant.
