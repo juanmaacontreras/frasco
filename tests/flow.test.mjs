@@ -48,8 +48,9 @@ test('a whole game', { timeout: 110000 }, async t => {
   await to('pantalla-4', /Cada rocklet/)
   await control.click('#next'); await screen.waitForSelector('.now.at1'); await shot(screen, 'pantalla-5'); assert.match(await screen.innerText('section.now [data-s="1"]'), /Sofi, 315/)
   await control.click('#next'); await screen.waitForSelector('.now.at2'); await shot(screen, 'pantalla-6'); assert.match(await screen.innerText('section.now [data-s="2"]'), /Tomi, 916/)
-  await control.click('#next'); await screen.waitForSelector('.now.at3'); await shot(screen, 'pantalla-7')
-  await to('pantalla-8', /¿Y ustedes\?/)
+  await control.click('#next'); await screen.waitForSelector('.now.at3'); assert.match(await screen.innerText('section.now [data-s="3"]'), /Más prudente: Lu, 130/); await shot(screen, 'pantalla-6b')
+  await control.click('#next'); await screen.waitForSelector('.now.at4'); assert.match(await screen.innerText('section.now [data-s="4"]'), /305 (Ro y Agus|Agus y Ro)[\s\S]*423 (Caro y Nico|Nico y Caro)/ /* same instant, either order */); await shot(screen, 'pantalla-7')
+  await to('pantalla-8', /¿Y nosotros\?/)
   await control.click('#next'); await control.click('#next'); await screen.waitForSelector('.now.at2')
   assert.match(await screen.innerText('section.now'), /341[\s\S]*21 de los 25/); await shot(screen, 'pantalla-9'); await shot(control, 'control-2')
 

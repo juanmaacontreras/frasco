@@ -14,6 +14,7 @@ p{font-size:42px;color:var(--soft);line-height:1.25}.big{font-size:260px;font-we
 [data-u]{transition:opacity .4s}[data-u].off{opacity:0}
 .count{font-size:130px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.bar{border-radius:22px;height:120px;padding:0 34px;display:flex;align-items:center;font-size:84px;font-weight:800;margin-top:8px}
 /* answers land here one by one */ .words{left:580px;top:96px;width:924px;height:716px;display:flex;flex-wrap:wrap;gap:.45em;align-content:flex-start;font-size:46px}.words span{color:#2E3440;border-radius:1em;padding:.4em .75em;font-weight:700;line-height:1.2;overflow-wrap:anywhere;animation:pop .6s backwards cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:scale(.4);opacity:0}}
+/* everybody who coincided */ .groups{display:flex;flex-wrap:wrap;gap:.15em 1.1em;font-size:44px;font-weight:400;letter-spacing:0;line-height:1.25;color:var(--soft);margin-top:12px;max-height:168px}.groups b{font-variant-numeric:tabular-nums;margin-right:.15em}
 section>h3>.abs{left:96px;right:96px}
 .ph{border-radius:28px;object-fit:cover;display:block}
 #bar{max-width:1100px;width:100%;margin:0 auto;padding:16px 20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
@@ -22,7 +23,7 @@ section>h3>.abs{left:96px;right:96px}
 /* seesaw */ #beam{transform-origin:600px 300px;transform:rotate(0);transition:transform 1s cubic-bezier(.3,1.5,.5,1)}.at0 #beam{transform:rotate(-9deg)}.at1 #beam{transform:rotate(9deg)}.p0,.p1{transition:opacity .5s}.at0 .p1,.at1 .p0{opacity:0}
 /* dots that move */ .d{transform:translate(var(--x),var(--y));transition:transform 1.1s cubic-bezier(.4,0,.2,1)}.at1 .mv .d,.at2 .mv .d{transform:translate(var(--x2),var(--y2))}
 .at1 .two .mid,.at2 .two .mid{transform:translateY(-74px) scale(1.15)!important}.row .r{transition:transform .7s,opacity .5s}.at1 .row .mid,.at2 .row .mid{transform:translateY(-74px) scale(1.55)}.at2 .row .far{opacity:.2}.row .r{transform-box:fill-box;transform-origin:center}
-.pick .d{transition:opacity .4s}.at1 .pick .d:not(.n1),.at2 .pick .d:not(.n2),.at3 .pick .d:not(.n3){opacity:.16}
+.pick .d{transition:opacity .4s}.at1 .pick .d:not(.n1),.at2 .pick .d:not(.n2),.at3 .pick .d:not(.n3),.at4 .pick .d:not(.n4){opacity:.16}
 .copy .own{transition:opacity .4s}.at1 .copy .own{opacity:0}.copy .same{opacity:0;transition:opacity .4s}.at1 .copy .same{opacity:1}
 .now.at1 .drop{animation:drop .6s backwards cubic-bezier(.3,1.2,.5,1)}@keyframes drop{from{transform:translateY(-420px);opacity:0}}
 @media(max-width:700px){#bar{grid-template-columns:1fr 1fr}#next{justify-self:end}#say{grid-column:1/-1;grid-row:1}}

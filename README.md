@@ -36,10 +36,11 @@ npm test        # numbers, database, and a whole game in real browsers (SHOTS=di
 - "¿Qué necesitan hoy los chicos?": answers appear live, one by one, without a counter (his call). Since they can sway
   the ones still writing, the presenter asks them to write first and look later.
 - The real number is asked before leaving the first slide; without it the talk does not move on.
-- Labels carry no gender ("Más cerca: Sofi"): names come from the form.
+- Labels carry no gender ("Más cerca: Sofi", "Más optimista", "Más prudente"): names come from the form.
+- Everybody who coincided is shown, by groups; when nobody did, the two closest to each other ("Casi iguales").
 - Aim for about 300 candies: people underestimate more as the number grows (Kao et al. 2018).
 - Tone: warm, few words, no lecturing. Audience from about 20 to 50+, mostly without maths. Say "chicos", never
-  "pibes". The closing line must not sound like an advert.
+  "pibes", and "nosotros", not "ustedes" (he is one of the group). The closing line must not sound like an advert.
 - No QR: he sends the link by WhatsApp. The screen is light only: it is the one he projects.
 - People are plain one-colour figures with no face (he likes them so). What stands out is the San Jorge scarf: a yellow
   roll round the neck, wide-set black stripes that point down like arrows, a slide, two long tails cut on the slant.
