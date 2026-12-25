@@ -11,4 +11,8 @@ Not built yet: real answers by QR, the presenter's phone, PDF copy. Plan: reuse 
 - Labels carry no gender ("Más cerca: Sofi"): names come from the form.
 - Aim for about 300 candies: people underestimate more as the number grows (Kao et al. 2018).
 - Tone: warm, few words, no lecturing. Audience from about 20 to 50+, mostly without maths.
+- People are plain one-colour figures with no face; what stands out is the San Jorge scarf (yellow, black diagonal
+  stripes). Say "chicos", never "pibes". The closing line must not sound like an advert.
+- Jar: about 1 candy per ml (measured size of an M&M, 68 % random packing; Rocklets assumed the same, not checked).
+  A 360 ml jam jar holds about 375, some 340 g.
 - Portraits: public domain, from Wikimedia Commons (Galton by Eveleen Myers, 1890s; Bernoulli by Niklaus Bernoulli, 1687).
