@@ -1,5 +1,5 @@
 /* The big screen. Light only: it is the one he projects. The stage is 1600x900, scaled to fit. */
-:root{color-scheme:light;--paper:#ECEFF4;--card:#FAFBFC;--s2:#E5E9F0;--raised:#D8DEE9;--ink:#2E3440;--soft:#4C566A;--muted:#66728A;--acc:#5E81AC;--on:#FFFFFF;--glass:rgba(94,129,172,.12);--rim:#A9B5C8;--fig:#8491A8;--ox:#B98262;--one:#6B7A94;--back:#DDE3EC}
+:root{color-scheme:light;--paper:#F0F1F3;--card:#F9FAFC;--s2:#E6E7E9;--raised:#DADBDD;--ink:#19191B;--soft:#3E3E40;--muted:#6A6B6D;--acc:#4C4D4F;--on:#FFFFFF;--glass:rgba(76,77,79,.12);--rim:#AAABAD;--fig:#8B8C8E;--ox:#B98262;--one:#6A6B6D;--back:#DADBDD}
 *{box-sizing:border-box;margin:0;min-width:0}
 body{background:var(--back);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -13,7 +13,7 @@ p{font-size:42px;color:var(--soft);line-height:1.25}.big{font-size:260px;font-we
 [data-s]{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}[data-s].on{opacity:1;transform:none}
 [data-u]{transition:opacity .4s}[data-u].off{opacity:0}
 .count{font-size:130px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.bar{border-radius:22px;height:120px;padding:0 34px;display:flex;align-items:center;font-size:84px;font-weight:800;margin-top:8px}
-/* answers land here one by one */ .words{left:580px;top:96px;width:924px;height:716px;display:flex;flex-wrap:wrap;gap:.45em;align-content:flex-start;font-size:46px}.words span{color:#2E3440;border-radius:1em;padding:.4em .75em;font-weight:700;line-height:1.2;overflow-wrap:anywhere;animation:pop .6s backwards cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:scale(.4);opacity:0}}
+/* answers land here one by one */ .words{left:580px;top:96px;width:924px;height:716px;display:flex;flex-wrap:wrap;gap:.45em;align-content:flex-start;font-size:46px}.words span{color:#19191B;border-radius:1em;padding:.4em .75em;font-weight:700;line-height:1.2;overflow-wrap:anywhere;animation:pop .6s backwards cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:scale(.4);opacity:0}}
 /* everybody who coincided */ .groups{display:flex;flex-wrap:wrap;gap:.15em 1.1em;font-size:44px;font-weight:400;letter-spacing:0;line-height:1.25;color:var(--soft);margin-top:12px;max-height:168px}.groups b{font-variant-numeric:tabular-nums;margin-right:.15em}
 section>h3>.abs{left:96px;right:96px}
 .ph{border-radius:28px;object-fit:cover;display:block}
@@ -35,6 +35,6 @@ body.live{background:var(--paper);overflow:hidden;justify-content:center}body.li
 #off{position:fixed;right:14px;bottom:14px;color:var(--muted);opacity:.6}
 #msg{position:fixed;inset:0;display:grid;place-items:center;background:var(--paper);font-size:28px;font-weight:700}
 [hidden]{display:none!important}
-dialog{margin:auto;border:0;border-radius:28px;padding:28px;width:min(520px,92vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(46,52,64,.4)}
+dialog{margin:auto;border:0;border-radius:28px;padding:28px;width:min(520px,92vw);background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(25,25,27,.4)}
 dialog label{display:block;font-weight:700;font-size:15px;margin-bottom:16px}dialog input,dialog textarea{display:block;width:100%;margin-top:6px;border:0;border-radius:14px;background:var(--s2);color:var(--ink);font:inherit;font-size:20px;padding:12px 14px}
 dialog textarea{height:300px;resize:none}dialog button{width:100%;height:46px;border-radius:23px;background:var(--acc);color:var(--on);font-weight:700}
